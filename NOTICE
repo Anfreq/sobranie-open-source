@@ -1,0 +1,14 @@
+SOBRANIE («Собрание»)
+Copyright (C) 2026 Anfreq and SOBRANIE contributors
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License, version 3,
+as published by the Free Software Foundation. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+You should have received a copy of the GNU Affero General Public License along with this program (file LICENSE). If not, see <https://www.gnu.org/licenses/>.
+
+Network use (AGPL-3.0 section 13): if you run a modified version so that other people interact with it over a network, offer them its source code.
+The app shows a "Source code" link when the build variable SOURCE_URL is set — see docs/SOURCE_LINK.md.
+
+Not covered by this licence: the name "Sobranie"/«Собрание», the ΙΧΘΥΣ mark and the assistant character "Ihti" (trademarks/brand; see docs/ASSETS.md).
+
+Third-party components keep their own licences — see THIRD_PARTY_LICENSES.md and the LICENSE.txt files inside src/public/vendor/*.

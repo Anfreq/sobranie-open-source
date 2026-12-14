@@ -1,0 +1,121 @@
+/* «Собрание» — оформление нового интерфейса Astra (все правила под html.ui-astra).
+   Подключается только при включённом новом интерфейсе (b10_astra_ui.js → astraCss), первый экран прежнего интерфейса не тяжелеет. */
+/* ---- b10_astra_ui.js ---- */
+html.ui-astra{--bg:light-dark(#fcfbf8,#181a1b);--ink:light-dark(#20221f,#f6f5ef);--mute:light-dark(#6d706e,#b4b6b5);--line:light-dark(#e9e6df,#36383a);
+ --glass:light-dark(#fffefbee,#1f2122ef);--a-surface:light-dark(#fff,#242627);--a-gold:light-dark(#926119,#e5bc70);--a-soft:light-dark(#f7ecd5,#423627);
+ --a-warm:linear-gradient(137deg,#eac580,#b78433);--a-shadow:0 3px 14px #29240f12,0 1px 3px #201d0f0d;--a-nav:calc(69px + env(safe-area-inset-bottom,0px));
+}
+html.ui-astra[data-theme=dark]{--a-shadow:0 4px 16px #0003}
+html.ui-astra body,html.ui-astra .phone{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-weight:500}
+html.ui-astra .screen,html.ui-astra[data-theme=dark] .screen,html.ui-astra #s-feed,html.ui-astra #s-chats,html.ui-astra #s-chat,html.ui-astra #s-profile,
+html.ui-astra #s-admin,html.ui-astra #s-quiz{background:var(--bg)!important;padding-bottom:calc(var(--a-nav) + 40px)}
+html.ui-astra .screen h1{font-size:1.84rem;font-weight:800;letter-spacing:-.032em;line-height:1.21}
+html.ui-astra .screen h2,html.ui-astra .sheet h2{font-size:1.38rem;font-weight:800;letter-spacing:-.032em;line-height:1.21}
+html.ui-astra .screen h3,html.ui-astra .sheet h3{font-size:1.08rem;font-weight:800;letter-spacing:-.02em}
+html.ui-astra .screen .card,html.ui-astra .sheet .card{background:var(--a-surface)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ border:1px solid transparent;border-radius:20px;box-shadow:var(--a-shadow)}
+html.ui-astra .glass{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-color:var(--line);box-shadow:var(--a-shadow)}
+/* нижняя панель: во всю ширину, как у Astra; золотая «+» */
+html.ui-astra .tabbar{left:0;right:0;bottom:0;height:var(--a-nav);padding:0 7px env(safe-area-inset-bottom,0px);border-radius:0;border:0;border-top:1px solid var(--line);
+ background:var(--glass)!important;box-shadow:0 -4px 16px #352a0f06!important;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;justify-items:center}
+html.ui-astra .tabbar .pill{display:none}
+html.ui-astra .tab{width:100%;height:58px;border-radius:0;gap:4px;font-size:.71rem;font-weight:680;color:var(--mute)!important;align-content:center}
+html.ui-astra .tab.on{color:var(--a-gold)!important;font-weight:800}
+html.ui-astra .tab.on svg{fill:#c89a462a;stroke-width:2}
+html.ui-astra .plus{width:49px;height:49px;background:linear-gradient(140deg,#e6be72,#b37b29)!important;color:#fff!important;
+ box-shadow:0 4px 14px #be883654,inset 0 1px 2px #fff6!important;transition:transform .2s}
+html.ui-astra .plus:active,html.ui-astra .tab:active{transform:scale(.97)}
+/* карта: поиск, кнопки, категории */
+html.ui-astra .top .search{background:var(--a-surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--a-shadow);backdrop-filter:none;-webkit-backdrop-filter:none}
+html.ui-astra .top .theme,html.ui-astra .top .ava,html.ui-astra .locbtn,html.ui-astra .map3dbtn{background:var(--a-surface);border:1px solid var(--line);box-shadow:var(--a-shadow);backdrop-filter:none}
+html.ui-astra .chip{min-height:37px;height:37px;padding:0 14px;border-radius:28px;background:var(--a-surface);border:1px solid var(--line);font-size:.83rem;font-weight:700;
+ box-shadow:0 1px 3px #201d0f0d;color:var(--ink)}
+html.ui-astra .chip.on{background:var(--ink);color:var(--bg);border-color:transparent}
+html.ui-astra .verse{bottom:calc(var(--a-nav) + 14px);border-radius:20px}
+/* кнопки и поля */
+html.ui-astra .btn{border-radius:15px;min-height:49px;font-size:.94rem;font-weight:700}
+html.ui-astra .rt-err{align-items:stretch;gap:8px 10px}
+html.ui-astra .rt-err .btn{min-height:44px;height:auto}
+html.ui-astra .btn.soft{background:var(--a-soft);color:var(--a-gold)}
+html.ui-astra .btn.gold,html.ui-astra .btn.warm{background:var(--a-warm);color:#24190a}
+html.ui-astra .sheet input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),html.ui-astra .sheet textarea,html.ui-astra .sheet select,
+html.ui-astra .screen input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),html.ui-astra .screen textarea,html.ui-astra .screen select{
+ border-radius:14px;border:1px solid var(--line);background:var(--a-surface);color:var(--ink)}
+html.ui-astra input[type=checkbox],html.ui-astra input[type=radio]{accent-color:var(--a-gold)}
+/* шторка: снизу во всю ширину, скругление 26, полоска; тянется пальцем */
+html.ui-astra .sheet{left:0;right:0;bottom:0;border-radius:26px 26px 0 0;background:var(--bg)!important;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;
+ box-shadow:0 -10px 60px #19140b25;padding:0 22px calc(26px + env(safe-area-inset-bottom,0px));max-height:91%;
+ transition:transform .34s cubic-bezier(.2,.9,.25,1),max-height .3s cubic-bezier(.2,.9,.25,1),min-height .3s cubic-bezier(.2,.9,.25,1);overscroll-behavior:contain}
+html.ui-astra .sheet.tall{min-height:calc(100% - 44px);max-height:calc(100% - 44px)}
+html.ui-astra .sheet.dragging{transition:none}
+html.ui-astra .sheet .grab{width:100%;height:26px;margin:0;padding:0;background:none;opacity:1;position:sticky;top:0;z-index:3;touch-action:none;cursor:grab;
+ background:linear-gradient(var(--bg) 70%,transparent)}
+html.ui-astra .sheet .grab::before{content:"";display:block;width:38px;height:4px;border-radius:12px;background:var(--mute);opacity:.35;margin:11px auto 0}
+/* размытие фона под окнами */
+html.ui-astra .scrim{background:#12100c5e;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+html.ui-astra .scrim.on{transition:opacity .25s}
+/* плавные переходы между экранами */
+@keyframes astraEnter{from{opacity:.45;transform:translateX(18px)}}
+html.ui-astra .screen.astra-in{animation:astraEnter .22s ease-out}
+@media (prefers-reduced-motion:reduce){html.ui-astra .screen.astra-in{animation:none}html.ui-astra .sheet{transition:none}}
+/* переключатель в меню */
+.uiswitch{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:6px 0 12px;border-radius:16px;border:1px solid var(--line);background:var(--glass)}
+.uiswitch b{display:block}.uiswitch small{color:var(--mute)}
+.uiswitch input{width:44px;height:26px;flex:none;accent-color:#b78433}
+/* ---- b20_astra_map.js ---- */
+html.ui-astra .ah-hero{position:relative;margin:2px 0 14px;border-radius:24px;overflow:hidden;aspect-ratio:16/9;max-height:220px;background:var(--a-soft);box-shadow:var(--a-shadow)}
+html.ui-astra .ah-hero img{width:100%;height:100%;object-fit:cover;display:block;animation:ahIn .5s cubic-bezier(.2,.9,.3,1)}
+html.ui-astra .ah-hero figcaption{position:absolute;right:10px;bottom:10px;padding:4px 9px;border-radius:10px;background:#0006;color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.02em;backdrop-filter:blur(6px)}
+html.ui-astra #sheet:has(#mphoto) .ah-hero{display:none}
+html.ui-astra #mphoto{width:100%!important;max-height:220px!important;aspect-ratio:16/9;object-fit:cover;border-radius:24px!important;margin:2px 0 14px!important;box-shadow:var(--a-shadow)}
+html.ui-astra #sheet h2{font-size:1.84rem;line-height:1.08;letter-spacing:-.032em;font-weight:800}
+html.ui-astra #sheet .row .tag{background:var(--a-soft);color:var(--a-gold);border-radius:12px;font-weight:700;font-size:.78rem}
+html.ui-astra #sheet h2+p.small{color:var(--a-gold);font-weight:700}
+html.ui-astra #sres{border-radius:22px;box-shadow:var(--a-shadow);background:var(--glass,#fffefbee);backdrop-filter:blur(14px)}
+html.ui-astra #sres [data-sr]{gap:12px;padding:10px 12px;border-radius:16px}
+html.ui-astra #sres [data-sr] .ic.ah-th{width:56px;height:56px;border-radius:14px;overflow:hidden;flex:none;padding:0;background:var(--a-soft)}
+html.ui-astra #sres [data-sr] .ic.ah-th img{width:100%;height:100%;object-fit:cover;display:block}
+html.ui-astra #sres .sr-h{color:var(--a-gold);font-weight:800;letter-spacing:.02em}
+html.ui-astra .bpin,html.ui-astra .bclu{transition:transform .18s cubic-bezier(.2,.9,.3,1.2)}
+html.ui-astra .bpin:active,html.ui-astra .bclu:active{transform:scale(.9)}
+@keyframes ahIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html.ui-astra .ah-hero img{animation:none}html.ui-astra .bpin,html.ui-astra .bclu{transition:none}}
+/* ---- b40_astra_chats.js ---- */
+html.ui-astra #s-chats .card.row{background:none;box-shadow:none;border-radius:0!important;margin:0;padding:12px 2px;border-bottom:1px solid var(--line)!important}
+html.ui-astra #s-chats .card.row .ava{width:56px!important;height:56px!important;border-radius:50%}
+html.ui-astra #s-chats .card.row b{font-size:1rem;font-weight:800}
+html.ui-astra #s-chats .card.row .small{color:var(--mute)}
+html.ui-astra #s-chats .cnt{background:var(--a-gold);color:#fff;min-width:22px;height:22px;border-radius:11px;display:inline-grid;place-items:center;font-size:.75rem;font-weight:800;padding:0 6px}
+html.ui-astra #s-chats #usearch{border-radius:16px;border:1px solid var(--line);background:var(--a-surface);min-height:48px}
+html.ui-astra #s-chat{padding-bottom:0!important}   /* в открытом чате нижней панели нет: поле сообщения — у нижнего края */
+html.ui-astra #s-chat #back{width:auto;display:inline-flex;align-items:center;margin-left:-6px;background:none;box-shadow:none;padding:0 6px;min-height:40px;color:var(--ink);font-weight:800}
+html.ui-astra #s-chat h2{font-size:1.15rem}
+html.ui-astra #s-chat .m{background:var(--a-surface);color:var(--ink);border-radius:20px 20px 20px 6px;box-shadow:var(--a-shadow);padding:11px 15px;line-height:1.4}
+html.ui-astra #s-chat .m.me{background:var(--a-soft);color:var(--ink);border-radius:20px 20px 6px 20px;box-shadow:none}
+html.ui-astra #s-chat .m .small{opacity:.6;font-size:.7rem}
+html.ui-astra #s-chat .compose{background:var(--glass);border-top:1px solid var(--line);border-radius:0;gap:10px;align-items:center}
+html.ui-astra #s-chat .compose input{border-radius:24px;border:1px solid var(--line);background:var(--a-surface);min-height:46px;padding:0 18px}
+html.ui-astra #s-chat .compose #ms{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;background:var(--ink);color:var(--bg);font-size:0;flex:none;display:grid;place-items:center}
+html.ui-astra #s-chat .compose #ms::before{content:"";width:18px;height:18px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M5 12l7-7 7 7'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M5 12l7-7 7 7'/%3E%3C/svg%3E") center/contain no-repeat}
+html.ui-astra #s-chat .compose #ms:disabled{opacity:.4}
+html.ui-astra #sheet [data-nf].card{display:flex!important;align-items:center;gap:12px;background:var(--a-surface);box-shadow:none;border:1px solid var(--line)!important;border-radius:18px;padding:14px 40px 14px 16px;position:relative}
+html.ui-astra #sheet [data-nf].card::after{content:"›";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.4rem;color:var(--mute)}
+html.ui-astra #sheet [data-nf].card b{font-weight:800}
+html.ui-astra #bell .dot,html.ui-astra #bell [class*=cnt]{background:var(--a-gold)!important}
+@media (prefers-reduced-motion:no-preference){html.ui-astra #s-chat .m{animation:amsg .28s cubic-bezier(.2,.9,.3,1)}}
+@keyframes amsg{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+/* ---- b50_astra_profile.js ---- */
+html.ui-astra .pf-aw-row.ah-grid{display:grid!important;grid-template-columns:repeat(2,1fr);gap:10px}
+html.ui-astra .ah-aw{display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;background:var(--a-surface);box-shadow:var(--a-shadow);text-align:left;min-height:64px}
+html.ui-astra .ah-aw i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:20px;flex:none;background:var(--a-warm);color:#fff}
+html.ui-astra .ah-aw b{display:block;font-size:.84rem;line-height:1.2;font-weight:800}
+html.ui-astra .ah-aw span{display:block;font-size:.72rem;color:var(--mute);margin-top:2px}
+html.ui-astra .ah-aw.off i{background:var(--a-soft);filter:grayscale(1);opacity:.7}
+html.ui-astra .ah-aw.off b{color:var(--mute)}
+html.ui-astra .ah-aw .bar{height:4px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}
+html.ui-astra .ah-aw .bar>em{display:block;height:100%;background:var(--a-gold);border-radius:2px}
+/* ---- b60_astra_pro.js ---- */
+html.ui-astra .ah-procard{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:18px;padding:16px;margin:0 0 10px;cursor:pointer;font:inherit;color:#f6f1e6;
+html.ui-astra .ah-procard b{color:#e5bc70;letter-spacing:.06em;font-family:Georgia,serif;font-weight:400;font-size:1.05rem}html.ui-astra .ah-procard .grow{flex:1}html.ui-astra .ah-procard small{opacity:.75}

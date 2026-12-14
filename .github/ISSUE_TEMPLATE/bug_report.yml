@@ -1,0 +1,45 @@
+name: Bug report / Сообщить об ошибке
+description: Something does not work. Do NOT report security problems here (see SECURITY.md).
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! **Never paste secrets, real e-mail addresses or other people's data.** Security problems: use *Security → Report a vulnerability* instead of a public issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Что произошло?
+      description: Expected result and actual result.
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Шаги
+      placeholder: "1. Open …\n2. Tap …\n3. See …"
+    validations: { required: true }
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Область
+      options: [Map, GPS/location, Routes, Chats, Notifications, Prayers, Bible, Registration/sign-in, Moderation/safety, Account deletion/export/consent, Database/migrations, Tests/CI, Documentation, Other]
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes:
+      label: Device and browser / Устройство и браузер
+      placeholder: "iPhone 14, iOS 18 Safari (installed PWA) / Pixel 7, Chrome 130 / Desktop Firefox"
+  - type: input
+    id: build
+    attributes:
+      label: Version / Версия
+      description: Commit hash or build version shown in the app.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I removed secrets and personal data from this report
+          required: true
+        - label: I am testing my own deployment or a local copy, not someone else's service
+          required: true

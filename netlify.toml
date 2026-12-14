@@ -1,0 +1,38 @@
+# Netlify: сборка из GitHub. Бесплатный тариф.
+[build]
+  command = "python3 build.py"
+  publish = "dist/web"
+
+[build.environment]
+  PYTHON_VERSION = "3.11"
+
+# Release Gate: основная версия (main) публикуется, только если быстрые обязательные проверки прошли
+# (секреты в клиенте, защита функции Ихти в production, автотесты функции, согласованность версии).
+# Защиту веток GitHub для приватного репозитория на бесплатном тарифе включить нельзя — поэтому блокировка здесь.
+[context.production]
+  command = "python3 build.py && python3 test/release_gate.py"
+
+# тестовые версии собираются так же — так Release Gate проверяется на настоящих сборках Netlify
+[context.deploy-preview]
+  command = "python3 build.py && python3 test/release_gate.py"
+
+# сервис-воркер и файл версии — всегда свежие (иначе не будет проверки обновлений)
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/version.json"
+  [headers.values]
+    Cache-Control = "no-store"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(self)"
+
+# серверные функции (Умный Ихти). Ключ GROQ_API_KEY — только в настройках Netlify, не в репозитории
+[functions]
+  directory = "netlify/functions"

@@ -1,0 +1,68 @@
+# Public CI: build + fast checks on every push and pull request; the full suite on demand.
+# No secrets are used. Tests run against local builds and an isolated local PostgreSQL — never a hosted database.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'Run the full suite (about an hour)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install PostgreSQL and Playwright
+        run: |
+          sudo apt-get update && sudo apt-get install -y postgresql postgresql-contrib
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Build (test build, no SRI)
+        run: SOB_NO_SRI=1 python3 build.py
+      - name: Node function tests
+        run: |
+          for f in test/*.test.mjs; do echo "== $f"; node "$f" || exit 1; done
+      - name: Quick check
+        run: python3 test/quick_check.py
+  full:
+    if: github.event_name == 'workflow_dispatch' && inputs.full
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install PostgreSQL and Playwright
+        run: |
+          sudo apt-get update && sudo apt-get install -y postgresql postgresql-contrib
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          (cd test/property 2>/dev/null && npm install --no-audit --no-fund) || true
+      - name: Full suite
+        run: SOB_NO_SRI=1 python3 build.py && python3 test/run_all.py
+  secrets-scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: gitleaks (open-source CLI, no licence key needed)
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar -xz gitleaks
+          ./gitleaks detect --no-banner --redact

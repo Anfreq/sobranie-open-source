@@ -1,0 +1,30 @@
+name: Feature request / Предложить улучшение
+description: Suggest an improvement.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Which community need does it serve? / Какую потребность решает?
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed solution / Предложение
+    validations: { required: true }
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy and safety impact / Влияние на приватность и безопасность
+      description: What new personal data (if any) is needed? Does it touch religious data (explicit consent required)? Can it be abused?
+    validations: { required: true }
+  - type: textarea
+    id: alt
+    attributes:
+      label: Alternatives considered / Альтернативы
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I could help implement or test this

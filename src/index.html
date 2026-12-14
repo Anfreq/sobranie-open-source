@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Собрание — прототип</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f4efe7">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Собрание">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="vendor/maplibre-gl-4.7.1/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
+<link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<!--CSS-->
+</head>
+<body>
+<main id="preview-db-error" hidden role="alert" style="max-width:480px;margin:12vh auto 0;padding:24px">
+  <h1>Тестовая база не подключена</h1>
+  <p>Попроси владельца настроить отдельную базу для тестовой версии. После обновления сборки открой страницу снова.</p>
+</main>
+<div class="phone" id="ph" role="main">
+
+  <!-- ВХОД -->
+  <div class="login play" id="login">
+    <div class="school" id="school" aria-hidden="true"></div>
+    <button class="skip" id="lskip">Пропустить</button>
+    <div class="hero">
+      <svg class="ichthys gfish" viewBox="0 0 200 116" role="img" aria-label="Знак рыбы — ΙΧΘΥΣ (Иисус Христос, Божий Сын, Спаситель)">
+        <defs>
+          <linearGradient id="gfG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a12"/><stop offset=".22" stop-color="#d9a441"/><stop offset=".42" stop-color="#fff0b8"/><stop offset=".58" stop-color="#e2b04f"/><stop offset=".8" stop-color="#9c6a1a"/><stop offset="1" stop-color="#f3cf72"/></linearGradient>
+          <linearGradient id="gfH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></linearGradient>
+          <linearGradient id="gfT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b07a1e"/><stop offset=".5" stop-color="#7c4f0e"/><stop offset="1" stop-color="#a06c18"/></linearGradient>
+          <radialGradient id="gfE" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#fff6cf"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#7a4e10"/></radialGradient>
+          <filter id="gfGlow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter>
+        </defs>
+        <g class="gsway">
+          <g transform="translate(6 10)">
+            <path class="gshadow" d="M176 10 C128 90 60 96 12 48 C60 0 128 6 176 86"/>
+            <path class="gbody" d="M176 10 C128 90 60 96 12 48 C60 0 128 6 176 86"/>
+            <path class="ghi" d="M176 10 C128 90 60 96 12 48 C60 0 128 6 176 86"/>
+            <path class="gshine" filter="url(#gfGlow)" d="M176 10 C128 90 60 96 12 48 C60 0 128 6 176 86"/>
+            <g class="geyeg"><circle class="geye" cx="40" cy="37" r="5.5"/></g>
+            <text class="gtext" x="96" y="56" text-anchor="middle" aria-hidden="true">ΙΧΘΥΣ</text>
+          </g>
+          <g class="gspark" aria-hidden="true"><path style="--d:0s" d="M150 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path style="--d:1.3s" d="M34 26l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/><path style="--d:2.4s" d="M112 92l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path style="--d:3.4s" d="M186 92l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/></g>
+        </g>
+      </svg>
+      <p class="logo">Собрание</p>
+      <p class="small" style="margin:0;color:inherit">Найди христиан и служения рядом с домом</p>
+    </div>
+    <div class="glass lcard">
+      <div id="lmain">
+        <div class="seg" role="tablist"><i id="segi"></i><button role="tab" id="tin" class="on">Вход</button><button role="tab" id="tup">Регистрация</button></div>
+        <div id="authf"></div>
+        <div class="or"><span>или</span></div>
+        <button class="btn full" id="lgoogle" style="background:#fff;color:#1f1f1f;border:1px solid #dadce0;display:flex;gap:10px;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Продолжить с Google</button>
+        
+        <button class="btn full" style="margin-top:10px;background:none;color:inherit;text-decoration:underline" id="lguest">Посмотреть как гость (демо, без сервера)</button>
+        <button class="btn full" style="margin-top:14px;background:none;color:inherit;opacity:.6;font-size:13px;height:auto" id="lsb">⚙</button>
+      </div>
+      <div id="lform" hidden></div>
+    </div>
+  </div>
+
+  <!-- КАРТА -->
+  <div class="map" id="map"></div>
+  <div class="top">
+    <label class="search glass"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="msearch" type="search" placeholder="Найти собрание или район" aria-label="Поиск собраний" autocomplete="off"></label><div class="sres glass" id="sres" hidden></div>
+    <button class="theme glass" id="help" aria-label="Помощник" style="font-weight:800;font-size:18px">?</button>
+    <button class="theme glass" id="theme" aria-label="Сменить тему"></button>
+    <button class="ava glass" data-go="profile" id="ava">А</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="verse glass" id="verse"></div>
+  <button class="ihelp" id="ihelp" aria-label="Помощник Ихти · ΙΧΘΥΣ"></button>
+  <button class="map3dbtn glass" id="map3d" aria-label="2D или 3D карта">3D</button>
+  <button class="locbtn glass" id="loc" aria-label="Где я"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></button>
+
+  <!-- ЭКРАНЫ -->
+  <section class="screen" id="s-feed"></section>
+  <section class="screen" id="s-chats"></section>
+  <section class="screen" id="s-chat"></section>
+  <section class="screen" id="s-profile"></section>
+  <section class="screen" id="s-admin"></section>
+  <section class="screen" id="s-quiz"></section>
+  <div class="glass" id="banner" style="position:absolute;top:120px;left:14px;right:14px;border-radius:20px;padding:12px 14px;z-index:7;display:none"></div>
+
+  <nav class="tabbar glass" id="tabbar"><span class="pill" id="pill"></span>
+    <button class="tab on" data-go="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Карта</button>
+    <button class="tab" data-go="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M7 8h10"/></svg>Сейчас</button>
+    <button class="plus" id="add" aria-label="Создать собрание"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="tab" data-go="chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4V5z"/></svg>Чаты</button>
+    <button class="tab" data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Профиль</button>
+  </nav>
+
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet glass" id="sheet"></div>
+</div>
+
+<script src="vendor/maplibre-gl-4.7.1/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
+<script src="vendor/leaflet-1.9.4/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<!--JS-->
+</body>
+</html>

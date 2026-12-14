@@ -1,0 +1,62 @@
+{
+  "_comment": "Пороги критических регрессий (12.12.2026). Медиана 3 запусков, стандартный мобильный профиль. Ошибка — только устойчивое: вес скриптов (детерминирован; сейчас 2 358 713 байт без сжатия: app.js + MapLibre + Leaflet + голос Ихти; порог +23%), доступность ≥ 0.9 и сдвиги вёрстки ≤ 0.25. Скорость, LCP, TBT — предупреждения: базового измерения нет (отчёт 02.12 недоступен), порог-ошибку для скорости ставить после трёх зелёных прогонов по их медиане. Плитки карты в вес не входят.",
+  "ci": {
+    "collect": {
+      "url": [
+        "http://localhost:8080/"
+      ],
+      "numberOfRuns": 3
+    },
+    "assert": {
+      "aggregationMethod": "median-run",
+      "assertions": {
+        "categories:accessibility": [
+          "error",
+          {
+            "minScore": 0.9
+          }
+        ],
+        "cumulative-layout-shift": [
+          "error",
+          {
+            "maxNumericValue": 0.25
+          }
+        ],
+        "resource-summary:script:size": [
+          "error",
+          {
+            "maxNumericValue": 2900000
+          }
+        ],
+        "categories:performance": [
+          "warn",
+          {
+            "minScore": 0.5
+          }
+        ],
+        "largest-contentful-paint": [
+          "warn",
+          {
+            "maxNumericValue": 4000
+          }
+        ],
+        "total-blocking-time": [
+          "warn",
+          {
+            "maxNumericValue": 600
+          }
+        ],
+        "categories:best-practices": [
+          "warn",
+          {
+            "minScore": 0.8
+          }
+        ]
+      }
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": "lhci"
+    }
+  }
+}

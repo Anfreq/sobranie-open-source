@@ -1,0 +1,18 @@
+dist/
+backups/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.local
+test/*.png
+test/qa_out/
+ihti_eval.json
+# резервные копии базы и файлы подключения (не в git, не в облаке)
+sobranie-backups/
+*.dump
+*.pgpass
+
+# зависимости тестов (fast-check и пр.), не в git
+test/property/node_modules/
+test/.quality/
